@@ -32,3 +32,12 @@
 - 功能：去开屏、页面、播放器广告，屏蔽运营弹窗和推广入口；「我的」页最下面有「去广告设置」开关。会员 ticket 可在设置里填写，留空不修改，脚本没内置会员账号。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/mgtv.sgmodule`
 - 注意：需要开启 MITM 并信任证书。
+
+## Hey拼多多！
+
+- 模块：`modules/PDDPure.sgmodule`
+- 脚本备用副本：`scripts/PDDPure.v13.js`
+- 来源：Hey-sayiwanna 的拼多多去广告模块 v16（https://github.com/Hey-sayiwanna/Surge-Modules），支持拼多多 8.34.0，模块目前仍引用原作者仓库脚本自动更新。
+- 功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心；开关在拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/PDDPure.sgmodule`
+- 注意：需要开启 MITM 并信任证书。备用副本每周检查刷新，原作者仓库消失时切换到本仓库脚本。
