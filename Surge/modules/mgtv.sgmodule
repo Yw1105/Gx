@@ -1,0 +1,12 @@
+#!name=芒果TV去广告
+#!desc=去开屏、页面、播放器广告，屏蔽运营弹窗和推广入口。「我的」页最下面有「去广告设置」。原作者 Yu9191 仓库已删除，本模块按其脚本（2026-11-30 构建版，测试芒果TV iOS 9.4.8）重建，脚本存放在本仓库 scripts/mgtvad.js。
+#!author=Yu9191（原作者，仓库已删除）；重建：小旭
+#!category=去广告
+
+[Script]
+芒果TV去广告 = type=http-response, pattern=^https?:\/\/(damang\.api\.mgtv\.com\/drop\/down\/second\/floor|dc2?\.bz\.mgtv\.com\/dynamic\/v1\/channel\/ads|floor\.bz\.mgtv\.com\/floor\/detail|hb-airender\.api\.mgtv\.com\/api\/v1\/ai-app\/vod\/(apps|participants)|hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo|layer\.bz\.mgtv\.com\/layer\/conf(v2)?([?\/]|$)|me\.bz\.mgtv\.com\/v4\/module\/list|mobile-thor\.api\.mgtv\.com\/v1\/vod\/info|mobile\.api\.mgtv\.com\/mobile\/(getConfig|config)([?\/]|$)|mobile\.da\.mgtv\.com\/(m\/(page|bdpage)|app\/(el|player|barrage|progress)|channel\/rprain|creative\/list|json\/app\/bdboot)|pianku\.api\.mgtv\.com\/rider\/list\/mobile\/|recom\.api\.mgtv\.com\/xyt\/banner|vip\.bz\.mgtv\.com\/client\/dynamic_entry), requires-body=true, binary-body-mode=true, max-size=10485760, timeout=20, script-path=https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/scripts/mgtvad.js
+芒果TV去广告-设置 = type=http-request, pattern=^https?:\/\/mobile\.api\.mgtv\.com\/mgtv-ad-settings, timeout=20, script-path=https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/scripts/mgtvad.js
+芒果TV去广告-ticket = type=http-request, pattern=^https?:\/\/[^\/]*\.mgtv\.com\/[^?]*\?[^#]*ticket=, timeout=20, script-path=https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/scripts/mgtvad.js
+
+[MITM]
+hostname = %APPEND% *.api.mgtv.com, *.bz.mgtv.com, *.da.mgtv.com

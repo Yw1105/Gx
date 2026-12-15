@@ -23,3 +23,12 @@
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/amappure.sgmodule`
 - 注意：需要开启 MITM 并信任证书。
 - 备用副本已于 2026-12-15 备份（防原作者删号，如网易云 Yu9191 事件）；每周检查顺带刷新备用副本，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/AmapPure.v6.js`。
+
+## 芒果TV去广告
+
+- 模块：`modules/mgtv.sgmodule`
+- 脚本：`scripts/mgtvad.js`
+- 来源：Yu9191 的芒果TV去广告（原仓库 MgtvAd 已于 2026-12-15 前后删除，账号 404）。脚本（2026-11-30 构建版，测试芒果TV iOS 9.4.8）从 jsDelivr 缓存抢救，模块按脚本自带的接口规律重建，引用本仓库脚本。
+- 功能：去开屏、页面、播放器广告，屏蔽运营弹窗和推广入口；「我的」页最下面有「去广告设置」开关。会员 ticket 可在设置里填写，留空不修改，脚本没内置会员账号。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/mgtv.sgmodule`
+- 注意：需要开启 MITM 并信任证书。
