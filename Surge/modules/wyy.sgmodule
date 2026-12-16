@@ -1,5 +1,5 @@
 #!name=网易云音乐去广告
-#!desc=全面净化 - 自定义 Tab 名称。侧边栏「去广告设置」可在 App 内直接修改设置。由 Stash 版 wyy.stoverride 转换而来，脚本仍引用原作者仓库。
+#!desc=全面净化 - 自定义 Tab 名称。侧边栏「去广告设置」可在 App 内直接修改设置。由 Yu9191 的 Stash 版 wyy.stoverride 转换而来；原作者仓库已删除，脚本已抢救存放在本仓库 scripts/wyyad.js，模块引用自有脚本。侧边栏入口不出现时可用设置页 https://music.163.com/wyy-settings 。
 #!author=Yu9191
 #!homepage=https://github.com/Yu9191/NeteasemusicAd
 #!icon=https://raw.githubusercontent.com/Keywos/rule/main/tv/app/144px/Netease.png
