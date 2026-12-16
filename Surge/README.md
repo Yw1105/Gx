@@ -41,3 +41,11 @@
 - 功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心；开关在拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/PDDPure.sgmodule`
 - 注意：需要开启 MITM 并信任证书。备用副本每周检查刷新，原作者仓库消失时切换到本仓库脚本。
+
+## GoodNotes / Notability 内购解锁（Goodbility）
+- 模块：`modules/goodbility.sgmodule`
+- 脚本：`scripts/goodbility.vip.js`、`scripts/deleteHeader.js`
+- 来源：ddgksf2013 的 goodbility.vip.js，原地址已失效，脚本取自公开镜像 `zhhshss/goodbility-shadowrocket`，已备份到本仓库。
+- 功能：解锁 GoodNotes、Notability 内购会员。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/goodbility.sgmodule`
+- 注意：需要开启 MITM 并信任证书；恢复购买即可解锁。
