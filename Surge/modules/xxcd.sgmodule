@@ -1,0 +1,11 @@
+#!name=星星充电签到与任务
+#!desc=星星充电小程序每日自动签到、领取任务与奖励。导入后打开星星充电小程序进入「星积分」页面自动保存登录凭据，每天 08:50 自动执行并通知结果。原作者 TG@ZenMoFiShi（Quantumult X 版，2026-12-16），Surge 适配脚本存放在本仓库 scripts/XXCD.js，业务逻辑未改。
+#!author=TG@ZenMoFiShi（原作者）；Surge 适配：小旭
+#!category=签到任务
+
+[Script]
+星星充电获取凭据 = type=http-request, pattern=^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*, requires-body=false, max-size=0, timeout=10, script-path=https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/scripts/XXCD.js
+星星充电签到与任务 = type=cron, cronexp="50 8 * * *", wake-system=1, timeout=60, script-path=https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/scripts/XXCD.js
+
+[MITM]
+hostname = %APPEND% gateway.starcharge.com, gateway.sccncdn.com
