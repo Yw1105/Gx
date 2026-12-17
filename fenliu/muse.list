@@ -1,6 +1,14 @@
-# Muse
+# Muse (Meta personal AI agent) - Surge rule-set
+# Core: app/web, agent VM, user content. Keep all on the same exit IP.
 DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,metaaiusercontent.com
+# Meta AI backend (covers hatch-api.meta.ai, agent.meta.ai)
+DOMAIN-SUFFIX,meta.ai
+# Meta account/auth (covers auth.meta.com, accountscenter.meta.com,
+# ai.meta.com, meta.graph.meta.com)
+DOMAIN-SUFFIX,meta.com
+# Precise auth/media only - do NOT add facebook.com / instagram.com /
+# whatsapp.com wholesale, or those apps get forced onto the Muse node.
+DOMAIN,graph.facebook.com
+DOMAIN-SUFFIX,fbcdn.net
