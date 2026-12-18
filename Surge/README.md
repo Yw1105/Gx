@@ -59,3 +59,11 @@
 - 功能：YouTube 起播自动开启原声字幕轨，原文在上、简体中文在下；翻译引擎 auto（谷歌优先，被限流自动切微软，两者不可用时用 YouTube 官方机翻兜底），字幕文本会发往谷歌/微软翻译接口。参数在 Surge 模块详情里改（去广告联动 / 翻译引擎 / 翻译出口策略）。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/youtube-dualsub.sgmodule`
 - 注意：需要开启 MITM 并信任证书、屏蔽 QUIC；导入前先删掉旧的 DualSubs YouTube 模块避免重复执行；完全退出 YouTube 后重新打开，在字幕菜单选原语言字幕。备用副本防原作者删号，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/` 下对应文件。
+
+## 微信公众号去广告
+
+- 模块：`modules/wechat.sgmodule`
+- 来源：Zeaphyou 的微信公众号去广告模块（https://github.com/Zeaphyou/Surge，2026-12-09 更新），原文件 `Modules/WeChat.sgmodule`：https://raw.githubusercontent.com/Zeaphyou/Surge/Main/Modules/WeChat.sgmodule 。接口参考 fmz200/wool_scripts 与 QingRex/LoonKissSurge（RuCu6）。2026-12-18 审查后备份到本仓库，本地文件名改为小写 `wechat.sgmodule`。
+- 功能：拦截公众号文章内的广告请求（`mp.weixin.qq.com/mp/getappmsgad`）和商品推广（`mp.weixin.qq.com/mp/cps_product_info`，仅带 `action` 参数时匹配），均用 Map Local 在本地返回空 JSON。纯 Surge 本地规则，无远程脚本、无外部请求，不用盯原作者脚本还在不在；模块文件本身不会自动同步上游更新。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/wechat.sgmodule`
+- 注意：需要启用 Rewrite 和 MITM 并信任证书，hostname 自动追加 `mp.weixin.qq.com`；作用范围仅限公众号文章。
