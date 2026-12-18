@@ -1,18 +1,24 @@
 #!name=微信公众号去广告
-#!desc=拦截公众号文章内的广告请求和商品推广。需启用 Rewrite 和 MITM。
+#!desc=拦截公众号文章广告、商品推广、信息流/相关推荐、相关搜索词及 wxs.qq.com 广告域名。需启用 Rewrite 和 MITM。
+#!author=Zeaphyou + RuCu6 融合版
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Weixin.png
 #!system=ios
-#!date=2026-12-09
+#!date=2026-12-18
 
-# 接口参考 fmz200/wool_scripts 与 QingRex/LoonKissSurge（RuCu6）。
-# 来源：Zeaphyou/Surge https://raw.githubusercontent.com/Zeaphyou/Surge/Main/Modules/WeChat.sgmodule
-# 2026-12-18 审查后备份到本仓库。纯 Surge 本地规则，无远程脚本、无外部请求。
+# 两版融合：Zeaphyou/Surge（https://raw.githubusercontent.com/Zeaphyou/Surge/Main/Modules/WeChat.sgmodule）
+# + QingRex/LoonKissSurge RuCu6 版（https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule）。
+# 接口参考 fmz200/wool_scripts。2026-12-18 融合重写后备份到本仓库。纯 Surge 本地规则，无远程脚本、无外部请求。
+
+[Rule]
+# 微信广告投放域名，域名级直接拒绝，省一次 MITM 解密
+DOMAIN-SUFFIX,wxs.qq.com,REJECT,extended-matching,pre-matching
 
 [Map Local]
 
-# 公众号文章广告
-^https?://mp\.weixin\.qq\.com/mp/getappmsgad/?(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 文章广告 / 监控 / 信息流广告 / 相关文章推荐 / 相关搜索词：本地返回空 JSON
+^https?://mp\.weixin\.qq\.com/mp/(getappmsgad|jsmonitor|masonryfeed|relatedarticle|relatedsearchword)/?(?:\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
-# 仅匹配带 action 参数的商品推广请求
+# 商品推广：仅拦带 action 参数的请求，不误伤正常商品页
 ^https?://mp\.weixin\.qq\.com/mp/cps_product_info/?\?(?:[^#&]*&)*action=[^&#]+(?:&|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]

@@ -63,7 +63,7 @@
 ## 微信公众号去广告
 
 - 模块：`modules/wechat.sgmodule`
-- 来源：Zeaphyou 的微信公众号去广告模块（https://github.com/Zeaphyou/Surge，2026-12-09 更新），原文件 `Modules/WeChat.sgmodule`：https://raw.githubusercontent.com/Zeaphyou/Surge/Main/Modules/WeChat.sgmodule 。接口参考 fmz200/wool_scripts 与 QingRex/LoonKissSurge（RuCu6）。2026-12-18 审查后备份到本仓库，本地文件名改为小写 `wechat.sgmodule`。
-- 功能：拦截公众号文章内的广告请求（`mp.weixin.qq.com/mp/getappmsgad`）和商品推广（`mp.weixin.qq.com/mp/cps_product_info`，仅带 `action` 参数时匹配），均用 Map Local 在本地返回空 JSON。纯 Surge 本地规则，无远程脚本、无外部请求，不用盯原作者脚本还在不在；模块文件本身不会自动同步上游更新。
+- 来源：Zeaphyou 版（https://github.com/Zeaphyou/Surge，2026-12-09 更新，原文件 `Modules/WeChat.sgmodule`：https://raw.githubusercontent.com/Zeaphyou/Surge/Main/Modules/WeChat.sgmodule）与 QingRex/LoonKissSurge RuCu6 版（https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7%E5%8E%BB%E5%B9%BF%E5%91%8A.sgmodule）两版融合，接口参考 fmz200/wool_scripts。2026-12-18 融合重写后备份到本仓库，本地文件名改为小写 `wechat.sgmodule`。
+- 功能：Rule 段整域 REJECT 广告域名 `wxs.qq.com`（域名级拦截，省一次解密）；Map Local 两条本地返回空 JSON——一条合并拦文章广告/监控/信息流/相关推荐/相关搜索词（`getappmsgad|jsmonitor|masonryfeed|relatedarticle|relatedsearchword`，精确边界防误拦同前缀接口），一条单独拦商品推广 `cps_product_info`（仅带 `action` 参数时匹配，不误伤正常商品页）。纯 Surge 本地规则，无远程脚本、无外部请求，不用盯原作者脚本还在不在；模块文件本身不会自动同步上游更新。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/wechat.sgmodule`
 - 注意：需要启用 Rewrite 和 MITM 并信任证书，hostname 自动追加 `mp.weixin.qq.com`；作用范围仅限公众号文章。
