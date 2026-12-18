@@ -1,0 +1,89 @@
+# Overseas popular AI apps - Surge rule-set (point to Ai group)
+# Covers App Store popular AI apps as of 2026-12: ChatGPT, Gemini, Claude,
+# Grok, Copilot, Perplexity, Poe, Character.AI, Suno, Mistral, NotebookLM etc.
+# Muse / Meta AI are NOT included here on purpose: they stay in muse.list
+# on the separate fixed Muse group so switching Ai never moves Muse exit IP.
+# Domestic CN AI apps (Doubao/DeepSeek/Kimi/Tongyi) are NOT included: DIRECT.
+# Domains reviewed from blackmatrix7/ios_rule_script and viewer12/OverseasAI.list
+# (2026-12-17 build), broad payment/auth/CDN suffixes deliberately dropped.
+
+# ChatGPT / OpenAI / Sora
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-KEYWORD,chatgpt-async-webps
+
+# Claude / Anthropic
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claudeusercontent.com
+
+# Gemini / Google AI / NotebookLM
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN,ai.google.dev
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN,notebooklm-pa.googleapis.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,geminiweb-pa.clients6.google.com
+
+# Microsoft Copilot / GitHub Copilot
+DOMAIN,copilot.microsoft.com
+DOMAIN-SUFFIX,copilot.com
+DOMAIN,sydney.bing.com
+DOMAIN,api.githubcopilot.com
+DOMAIN-SUFFIX,githubcopilot.com
+
+# Grok / xAI
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,x.ai
+DOMAIN,grok.x.com
+DOMAIN-SUFFIX,grokusercontent.com
+
+# Perplexity
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
+DOMAIN,pplx-res.cloudinary.com
+
+# Poe / Character.AI / Pi / You.com
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net
+DOMAIN-SUFFIX,character.ai
+DOMAIN-SUFFIX,characterai.io
+DOMAIN-SUFFIX,pi.ai
+DOMAIN-SUFFIX,you.com
+
+# Mistral / Cohere / Groq
+DOMAIN-SUFFIX,mistral.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,groq.com
+
+# Suno / ElevenLabs / Midjourney / Leonardo / Runway / Pika / Luma / Ideogram
+DOMAIN-SUFFIX,suno.ai
+DOMAIN-SUFFIX,suno.com
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,leonardo.ai
+DOMAIN-SUFFIX,runwayml.com
+DOMAIN-SUFFIX,runway.com
+DOMAIN-SUFFIX,pika.art
+DOMAIN-SUFFIX,lumalabs.ai
+DOMAIN-SUFFIX,ideogram.ai
+
+# Manus / Genspark / Sider / Coze / Grammarly / Hugging Face / Civitai
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manus.ai
+DOMAIN-SUFFIX,genspark.ai
+DOMAIN-SUFFIX,sider.ai
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,grammarly.com
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,civitai.com
