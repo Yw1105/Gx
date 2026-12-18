@@ -1,5 +1,3 @@
-# 托管副本：原作者 Hey-sayiwanna（https://github.com/Hey-sayiwanna/YouTube-Bilingual-Subtitles-Surge）v51，2026-12-18 审查后托管。
-# 与原版唯一区别：「去广告联动」参数默认值 auto 改为 off（不远程拉 Maasea 脚本执行）。脚本仍引用原作者仓库自动更新，审查过的备份在 Surge/scripts/。
 #!name=HeyYouTube双语字幕！
 #!desc=v51 微软翻译把整段字幕合成一两个大请求，不再同时开十几条连接，字幕出得更快、不和视频起播抢网；v50 精简模块参数并统一双翻译线路出口接管：移除冗余参数开关（默认常开原声双语字幕），将谷歌（translate.googleapis.com）与微软（edge.microsoft.com）两条字幕翻译线路统一收归「翻译出口策略」参数控制并自动兼容策略组名称大小写（不影响系统与电脑 Office 流量）；v49 对齐微软与谷歌单波全并发起播速度；v48 升级微软一步免鉴权接口与三层翻译保底链路；v47 一小时内视频完整逐句翻译、一小时以上限时补位；v45 零依赖起播自动弹字幕引擎；保留 v43 防谷歌 302 熔断与 v41 三语种断句模型
 #!author=Hey-sayiwanna
@@ -9,6 +7,8 @@
 #!version=51.0
 #!arguments=去广告联动:off,翻译引擎:auto,翻译出口策略:跟随规则
 #!arguments-desc=【托管版默认：去广告联动=off，纯字幕、不拉外部脚本；原版默认 auto】去广告联动：auto=通过 Surge 本地接口自动检测是否启用了 Youtube (Music) Enhance，未安装或未启用时 100% 纯本地独立运行绝不联网拉外部脚本，已启用时自动兼容片头去广告与后台播放；off=强制纯本地独立运行；on=强制联动。\n\n翻译引擎：auto=谷歌优先，被限流后自动切换微软新版免鉴权接口，两者均不可用时自动用 YouTube 官方中文机翻兜底；google=只用谷歌；microsoft=只用微软（也可填 自动/谷歌/微软）。\n\n翻译出口策略：统一控制本模块发出的谷歌翻译（translate.googleapis.com）与微软翻译（edge.microsoft.com）两条字幕翻译线路走哪个策略组（不影响电脑 Office 或系统其他流量，且自动兼容策略组大小写，如填 youtube 会自动匹配 YouTube），默认 跟随规则；想让翻译和视频走同一节点，填策略组名（如 YouTube，不能含英文逗号）。
+# 托管副本：原作者 Hey-sayiwanna（https://github.com/Hey-sayiwanna/YouTube-Bilingual-Subtitles-Surge）v51，2026-12-18 审查后托管。
+# 与原版唯一区别：「去广告联动」参数默认值 auto 改为 off（不远程拉 Maasea 脚本执行）。脚本仍引用原作者仓库自动更新，审查过的备份在 Surge/scripts/。
 
 [Script]
 
