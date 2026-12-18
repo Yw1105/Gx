@@ -49,3 +49,13 @@
 - 功能：解锁 GoodNotes、Notability 内购会员。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/goodbility.sgmodule`
 - 注意：需要开启 MITM 并信任证书；恢复购买即可解锁。
+
+## HeyYouTube双语字幕！
+
+- 模块：`modules/youtube-dualsub.sgmodule`
+- 脚本备用副本：`scripts/player-autocc.v45.js`、`scripts/force_translate_request.js`、`scripts/Translate.response.youtube-fix-v51-en.bundle.js`、`scripts/Translate.response.youtube-fix-v51-cjk.bundle.js`、`scripts/Translate.response.youtube-fix-v51-other.bundle.js`
+- 来源：Hey-sayiwanna 的 YouTube 双语字幕模块 v51（https://github.com/Hey-sayiwanna/YouTube-Bilingual-Subtitles-Surge，2026-12-10 更新），2026-12-18 审查后托管。模块目前仍引用原作者仓库脚本自动更新（字幕翻译脚本经 jsDelivr CDN）。
+- 与原版唯一区别：「去广告联动」参数默认值由 auto 改为 off，纯字幕运行，不远程拉 Maasea 的去广告脚本执行；需要联动时在模块参数里改回 auto/on。
+- 功能：YouTube 起播自动开启原声字幕轨，原文在上、简体中文在下；翻译引擎 auto（谷歌优先，被限流自动切微软，两者不可用时用 YouTube 官方机翻兜底），字幕文本会发往谷歌/微软翻译接口。参数在 Surge 模块详情里改（去广告联动 / 翻译引擎 / 翻译出口策略）。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/youtube-dualsub.sgmodule`
+- 注意：需要开启 MITM 并信任证书、屏蔽 QUIC；导入前先删掉旧的 DualSubs YouTube 模块避免重复执行；完全退出 YouTube 后重新打开，在字幕菜单选原语言字幕。备用副本防原作者删号，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/` 下对应文件。
