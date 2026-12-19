@@ -67,3 +67,12 @@
 - 功能：Rule 段整域 REJECT 广告域名 `wxs.qq.com`（域名级拦截，省一次解密）；Map Local 两条本地返回空 JSON——一条合并拦文章广告/监控/信息流/相关推荐/相关搜索词（`getappmsgad|jsmonitor|masonryfeed|relatedarticle|relatedsearchword`，精确边界防误拦同前缀接口），一条单独拦商品推广 `cps_product_info`（仅带 `action` 参数时匹配，不误伤正常商品页）。纯 Surge 本地规则，无远程脚本、无外部请求，不用盯原作者脚本还在不在；模块文件本身不会自动同步上游更新。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/wechat.sgmodule`
 - 注意：需要启用 Rewrite 和 MITM 并信任证书，hostname 自动追加 `mp.weixin.qq.com`；作用范围仅限公众号文章。
+
+## 贴吧去广告
+
+- 模块：`modules/tieba.sgmodule`
+- 脚本备用副本：`scripts/tieba-proto.js`
+- 来源：nekosayax 的贴吧去广告模块（Codeberg neko.hub，https://codeberg.org/nekosayax/neko.hub/raw/branch/modules/Surge/Tieba.AdBlock.sgmodule），作者 nekosayax、app2smile、ZenmoFeiShi，2026-12-19 审查后备份到本仓库。模块仍引用原作者 Codeberg 的 proto.js 脚本；审查确认模块与脚本只处理贴吧自己的域名（tiebac.baidu.com、c.tieba.baidu.com、tieba.baidu.com），无第三方外发。
+- 功能：移除开屏、信息流与帖内广告，精简个人页、侧边栏、进吧页与吧主页，去除顶栏活动入口，屏蔽推荐页视频帖。参数「隐藏辅助功能」「隐藏成为贴吧会员」默认均为 0（显示），在 Surge 模块详情里改。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/tieba.sgmodule`
+- 注意：需要开启 MITM 并信任证书，hostname 自动追加贴吧三个域名。备用副本每周检查刷新，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/tieba-proto.js`。
