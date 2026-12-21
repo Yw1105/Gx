@@ -32,6 +32,22 @@ DOMAIN-SUFFIX,notebooklm.google
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,generativelanguage.googleapis.com
 DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,deepmind.google
+# Google auth / region-check endpoints Gemini depends on: these must exit
+# from the same node as gemini.google.com, or Google judges the region by
+# the other exit (e.g. www.google.com via the general proxy group) and
+# Gemini reports region not supported. Exact hosts only, no google.com suffix.
+DOMAIN,accounts.google.com
+DOMAIN,www.google.com
+DOMAIN,oauth2.googleapis.com
+DOMAIN,apis.google.com
+DOMAIN,ssl.gstatic.com
+DOMAIN,www.gstatic.com
+DOMAIN,lh3.googleusercontent.com
 
 # Microsoft Copilot / GitHub Copilot
 DOMAIN,copilot.microsoft.com
