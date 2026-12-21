@@ -75,4 +75,4 @@
 - 来源：nekosayax 的贴吧 Lite（https://github.com/nekosayax/TiebaLite，2026-12-20 由 Codeberg neko.hub 迁入新仓库并升级，原致谢 app2smile、ZenmoFeiShi），审查后同步到本仓库。模块仍引用原作者 GitHub 的 proto.js 与 settings.js 脚本；审查确认模块与脚本只处理贴吧自己的域名（tiebac.baidu.com、c.tieba.baidu.com、tieba.baidu.com），设置保存在本地，无第三方外发。
 - 功能：移除开屏、信息流与帖内广告，精简首页、搜索、进吧、吧内与我的页面，去除顶栏活动入口，隐藏顶栏有料与直播，屏蔽推荐页视频帖。18 个开关默认全部开启（隐藏），可在贴吧「我的」页面顶部「贴吧 Lite」入口里设置，应用内保存的结果优先于模块参数。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/tieba.sgmodule`
-- 注意：需要开启 MITM 并信任证书，hostname 自动追加贴吧三个域名。备用副本每周检查刷新，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/tieba-proto.js` 与 `scripts/tieba-settings.js`。
+- 注意：需要开启 MITM 并信任证书，hostname 自动追加贴吧三个域名。备用副本每周检查刷新，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/tieba-proto.js` 与 `scripts/tieba-settings.js`。2026-12-21 每周检查已同步上游更新（搜索发现页净化、我的页推广/常用功能过滤改按类型匹配、proto 去掉内置 TextDecoder 垫片）。
