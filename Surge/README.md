@@ -36,11 +36,11 @@
 ## Hey拼多多！
 
 - 模块：`modules/PDDPure.sgmodule`
-- 脚本备用副本：`scripts/PDDPure.v13.js`
-- 来源：Hey-sayiwanna 的拼多多去广告模块 v16（https://github.com/Hey-sayiwanna/Surge-Modules），支持拼多多 8.34.0，模块目前仍引用原作者仓库脚本自动更新。
+- 脚本：`scripts/PDDPure.v13.js`（本仓库托管，设置页图标已内嵌）
+- 来源：Hey-sayiwanna 的拼多多去广告模块 v16（https://github.com/Hey-sayiwanna/Surge-Modules），支持拼多多 8.34.0，2026-12-21 起模块与脚本全部切到本仓库托管，版本冻结在审查过的 v13，原作者更新不再自动进入手机；每周检查上游，审查干净后同步到本仓库，再由用户在 Surge 更新模块。
 - 功能：去除开屏广告及各类弹窗广告，精简首页、商品页和个人中心；开关在拼多多「个人中心 → 服务区最后一个 → 去广告设置」。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/PDDPure.sgmodule`
-- 注意：需要开启 MITM 并信任证书。备用副本每周检查刷新，原作者仓库消失时切换到本仓库脚本。
+- 注意：需要开启 MITM 并信任证书。脚本已审查：无第三方外发，设置存本地。
 
 ## GoodNotes / Notability 内购解锁（Goodbility）
 - 模块：`modules/goodbility.sgmodule`
