@@ -14,6 +14,8 @@ DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,sora.com
 DOMAIN-KEYWORD,chatgpt-async-webps
+DOMAIN-SUFFIX,ai.com
+DOMAIN-SUFFIX,livekit.cloud
 
 # Claude / Anthropic
 DOMAIN-SUFFIX,claude.ai
@@ -31,8 +33,11 @@ DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,generativelanguage.googleapis.com
-DOMAIN,geminiweb-pa.clients6.google.com
-DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,clients6.google.com
+DOMAIN-SUFFIX,clients4.google.com
+DOMAIN-SUFFIX,colab.google.com
+DOMAIN-SUFFIX,colab.research.google.com
+DOMAIN-SUFFIX,developerprofiles.google.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
@@ -53,6 +58,9 @@ DOMAIN,lh3.googleusercontent.com
 DOMAIN,copilot.microsoft.com
 DOMAIN-SUFFIX,copilot.com
 DOMAIN,sydney.bing.com
+DOMAIN,gateway.bingviz.microsoft.net
+DOMAIN,services.bingapis.com
+DOMAIN,api.msn.com
 DOMAIN,api.githubcopilot.com
 DOMAIN-SUFFIX,githubcopilot.com
 
@@ -97,9 +105,22 @@ DOMAIN-SUFFIX,ideogram.ai
 # Manus / Genspark / Sider / Coze / Grammarly / Hugging Face / Civitai
 DOMAIN-SUFFIX,manus.im
 DOMAIN-SUFFIX,manus.ai
+DOMAIN-SUFFIX,manuscdn.com
 DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,coze.com
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
 DOMAIN-SUFFIX,civitai.com
+
+# Cursor / Dify / JetBrains AI (merged from ddgksf2013 Ai.yaml review 2026-12-21;
+# Muse/Meta and broad infra suffixes deliberately not merged)
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com
+DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,grazie.ai
