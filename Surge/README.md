@@ -76,3 +76,12 @@
 - 功能：移除开屏、信息流与帖内广告，精简首页、搜索、进吧、吧内与我的页面，去除顶栏活动入口，隐藏顶栏有料与直播，屏蔽推荐页视频帖。18 个开关默认全部开启（隐藏），可在贴吧「我的」页面顶部「贴吧 Lite」入口里设置，应用内保存的结果优先于模块参数。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/tieba.sgmodule`
 - 注意：需要开启 MITM 并信任证书，hostname 自动追加贴吧三个域名。备用副本每周检查刷新，原作者仓库消失时把模块脚本引用切换到本仓库 `scripts/tieba-proto.js` 与 `scripts/tieba-settings.js`。2026-12-21 每周检查已同步上游更新（搜索发现页净化、我的页推广/常用功能过滤改按类型匹配、proto 去掉内置 TextDecoder 垫片）。
+
+## 去开屏广告精简版 startupads
+
+- 模块：`modules/startupads.sgmodule`
+- 脚本备用副本：`scripts/startupads/`（12306、顺丰、知乎、京东、京喜、哔哩哔哩开屏/推荐流，共 7 个）
+- 来源：ddgksf2013（墨鱼）StartUpAds.conf（原链接 https://ddgksf2013.top/rewrite/StartUpAds.conf 现跳转首页），经 Walvez/surge-startup-ads 完整转换后，2026-12-22 按用户常用 App 精简：贴吧、拼多多、微信、知乎、京东、京喜、淘宝、闲鱼、美团、美团外卖、12306、顺丰、顺丰优选、菜鸟、同花顺、东方财富、建设银行、招商银行掌上生活、哔哩哔哩。完整版 504 条规则/437 个 MITM 域名，精简版 38 条规则/33 个 MITM 域名。工商银行、高德、网易云、芒果TV、抖音在原配置中无对应规则，未包含。
+- 脚本审查：7 个脚本均只改本地响应，无 $httpClient、无第三方外发；模块仍引用原作者脚本自动更新，备用副本在 `scripts/startupads/`。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/startupads.sgmodule`
+- 注意：需要开启 MITM 并信任证书。含同花顺、东方财富、建设银行、招商银行域名，银行/证券 App 异常时先停用本模块排查；与贴吧、拼多多、微信公众号等已有模块有少量重叠。

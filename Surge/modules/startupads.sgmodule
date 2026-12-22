@@ -1,0 +1,81 @@
+#!name=去开屏广告精简版
+#!desc=墨鱼 StartUpAds 精简版：只保留常用App开屏规则（贴吧/拼多多/微信/知乎/京东/淘宝/闲鱼/美团/12306/顺丰/菜鸟/同花顺/东方财富/建设银行/招商银行掌上生活/哔哩哔哩）
+#!author=ddgksf2013 + Walvez
+#!homepage=https://github.com/Walvez/surge-startup-ads
+#!category=去广告
+
+# 托管备份：2026-12-22 由完整转换版（504条规则/437个MITM域名）按用户常用App精简
+# 原作者 ddgksf2013（墨鱼）StartUpAds.conf，Surge转换 Walvez/surge-startup-ads
+# 脚本仍引用原作者链接自动更新，审查过的备用副本在 Surge/scripts/startupads/
+# 工商银行/高德/网易云/芒果TV/抖音在原配置中无对应规则，未包含（已有单独模块覆盖的除外）
+[Rule]
+# ===== 闲鱼 =====
+DOMAIN-SUFFIX,iyes.youku.com,REJECT
+# ===== 12306 =====
+DOMAIN,ad.12306.cn,DIRECT
+
+[URL Rewrite]
+# ===== 百度贴吧 =====
+^https?:\/\/tiebac\.baidu\.com\/c\/f\/ad\/getFeedAd - reject-200
+# ===== 拼多多 =====
+^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash - reject-200
+# ===== 微信 =====
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword - reject-200
+# ===== 京东 =====
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(start|queryMaterialAdverts) - reject-200
+^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ - reject-200
+# ===== 淘宝 =====
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.wireless\.home\.splash\.awesome\.get - reject-200
+# ===== 闲鱼 =====
+^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads - reject-200
+# ===== 美团 =====
+^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage - reject-200
+^https?:\/\/img\.meituan\.net\/(adunion|display|midas)\/\w+\.(gif|jpg|jpg\.webp)$ - reject-200
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) - reject-200
+^https?:\/\/p\d\.meituan\.net\/(bizad|wmbanner)\/\w+\.jpg - reject-200
+^https?:\/\/p\d\.meituan\.net\/movie\/\w+\.jpg\?may_covertWebp - reject-200
+# ===== 美团外卖 =====
+^https?:\/\/img\.meituan\.net\/(bizad|brandCpt)\/\w+\.(png|jpg) - reject-200
+^https?:\/\/.*\.meituan\.com\/api\/v\d\/(openscreen\?ad|appstatus\?ad|loadInfo\?|startpicture) - reject-200
+^http:\/\/s3plus\.meituan\.net\/.*\/brandcpt-vedio\/.*\?time - reject-200
+# ===== 顺丰 =====
+^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/appVersion\/detectionUpgrade - reject-200
+https://ccsp-egmas.sf-express.com/cx-app-base/base/app/ad/queryAdImages - reject-200
+^https?:\/\/shopic\.sf-express\.com\/crm\/mobile\/common\/flashscreen - reject-200
+# ===== 顺丰优选 =====
+^https://mapi.sfbest.com\/brokerservice-server\/cms\/getPositionById.* - reject-200
+# ===== 菜鸟 =====
+^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ - reject-200
+^https?:\/\/iyes\.youku\.com\/uts/v\d\/start - reject-200
+# ===== 同花顺 =====
+^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend - reject-200
+# ===== 东方财富 =====
+^https?:\/\/[a-z]+\.eastmoney\.com\/infoService\/ - reject-200
+^https?:\/\/emdcadvise\.eastmoney\.com\/infoAdviseService\/ - reject-200
+# ===== 建设银行 =====
+^https?:\/\/adv\.ccb\.com\/ebda\/ctm_adv - reject-200
+# ===== 招商银行掌上生活 =====
+^https:\/\/mbasecc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec(?:\?|$) - reject-200
+^https:\/\/mlife\.cmbchina\.com\/ClientFaceService\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec(?:\?|$) - reject-200
+^https:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId(?:\?|$) - reject-200
+
+[Body Rewrite]
+# ===== 微信 =====
+http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement ddgksf2013
+
+[Script]
+# ===== 知乎 =====
+Zhihu_27 = type=http-response, pattern=^https?:\/\/api\.zhihu\.com\/commercial_api.*launch_v2, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/zhihu_openads.js
+哔哩哔哩推荐流广告补充_30 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/splash\/(brand\/list|event\/list2?|list|show)(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-splash-ads.js
+哔哩哔哩推荐流广告补充_31 = type=http-response, pattern=^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/feed\/index(?:\?|$), requires-body=true, max-size=-1, timeout=10, script-path=https://raw.githubusercontent.com/Walvez/surge-startup-ads/main/scripts/bilibili-feed-ads.js
+# ===== 京东 =====
+jingdong_invalid_15 = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=(hotWords|hotSearchTerms), requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/jd_json.js
+# ===== 京喜 =====
+jingxi_14 = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/api\?functionId=delivery_show, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/startup.js
+# ===== 12306 =====
+12306_4 = type=http-response, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/12306.js
+# ===== 顺丰 =====
+ShunFeng_23 = type=http-response, pattern=https://ccsp-egmas.sf-express.com/cx-app-base/base/app/ad/queryInfoFlow, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js
+
+[MITM]
+hostname = %APPEND% tiebac.baidu.com, api.pinduoduo.com, api.yangkeduo.com, mp.weixin.qq.com, api.zhihu.com, api.m.jd.com, bdsp-x.jd.com, dsp-x.jd.com, guide-acs.m.taobao.com, acs.m.goofish.com, iyes.youku.com, peisongapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p*.meituan.net, wmapi.meituan.com, www.meituan.com, ad.12306.cn, ccsp-egmas.sf-express.com, shopic.sf-express.com, mapi.sfbest.com, cn-acs.m.cainiao.com, adm.10jqka.com.cn, ftapi.10jqka.com.cn, *.eastmoney.com, adv.ccb.com, yunbusiness.ccb.com, mbasecc.bcs.cmbchina.com, mlife.cmbchina.com, intellicc.bcs.cmbchina.com, app.bilibili.com, app.biliapi.net
