@@ -1,5 +1,5 @@
 #!name=去开屏广告精简版
-#!desc=墨鱼 StartUpAds 精简版：只保留常用App开屏规则（贴吧/拼多多/微信/知乎/京东/淘宝/闲鱼/美团/12306/顺丰/菜鸟/同花顺/东方财富/建设银行/招商银行掌上生活/哔哩哔哩）
+#!desc=墨鱼 StartUpAds 精简版：只保留常用App开屏规则（贴吧/拼多多/微信/知乎/京东/淘宝/闲鱼/美团/12306/顺丰/菜鸟/同花顺/东方财富/建设银行/招商银行掌上生活/哔哩哔哩/高德地图）
 #!author=ddgksf2013 + Walvez
 #!homepage=https://github.com/Walvez/surge-startup-ads
 #!category=去广告
@@ -59,6 +59,12 @@ https://ccsp-egmas.sf-express.com/cx-app-base/base/app/ad/queryAdImages - reject
 ^https:\/\/mlife\.cmbchina\.com\/ClientFaceService\/api\/mlife\.clientface\.clientservice\.api\.advertiseService\/preCacheAdvertiseSec(?:\?|$) - reject-200
 ^https:\/\/intellicc\.bcs\.cmbchina\.com\/Edge\/api\/mlife\.intelli\.adrender\.api\.AdWork\/getAdsBySlotId(?:\?|$) - reject-200
 
+[Map Local]
+# ===== 高德地图开屏 =====
+^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen data-type=text data="{\"result\":\"false\",\"code\":\"7\",\"message\":\"Not found.\",\"version\":\"1.0\",\"data\":{}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m5\.amap\.com\/ws\/aos\/alimama\/splash[^?]* data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
 [Body Rewrite]
 # ===== 微信 =====
 http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement ddgksf2013
@@ -78,4 +84,4 @@ jingxi_14 = type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/api\?functi
 ShunFeng_23 = type=http-response, pattern=https://ccsp-egmas.sf-express.com/cx-app-base/base/app/ad/queryInfoFlow, requires-body=true, max-size=-1, timeout=60, script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/shunfeng_json.js
 
 [MITM]
-hostname = %APPEND% tiebac.baidu.com, api.pinduoduo.com, api.yangkeduo.com, mp.weixin.qq.com, api.zhihu.com, api.m.jd.com, bdsp-x.jd.com, dsp-x.jd.com, guide-acs.m.taobao.com, acs.m.goofish.com, iyes.youku.com, peisongapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p*.meituan.net, wmapi.meituan.com, www.meituan.com, ad.12306.cn, ccsp-egmas.sf-express.com, shopic.sf-express.com, mapi.sfbest.com, cn-acs.m.cainiao.com, adm.10jqka.com.cn, ftapi.10jqka.com.cn, *.eastmoney.com, adv.ccb.com, yunbusiness.ccb.com, mbasecc.bcs.cmbchina.com, mlife.cmbchina.com, intellicc.bcs.cmbchina.com, app.bilibili.com, app.biliapi.net
+hostname = %APPEND% tiebac.baidu.com, api.pinduoduo.com, api.yangkeduo.com, mp.weixin.qq.com, api.zhihu.com, api.m.jd.com, bdsp-x.jd.com, dsp-x.jd.com, guide-acs.m.taobao.com, acs.m.goofish.com, iyes.youku.com, peisongapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, p*.meituan.net, wmapi.meituan.com, www.meituan.com, ad.12306.cn, ccsp-egmas.sf-express.com, shopic.sf-express.com, mapi.sfbest.com, cn-acs.m.cainiao.com, adm.10jqka.com.cn, ftapi.10jqka.com.cn, *.eastmoney.com, adv.ccb.com, yunbusiness.ccb.com, mbasecc.bcs.cmbchina.com, mlife.cmbchina.com, intellicc.bcs.cmbchina.com, app.bilibili.com, app.biliapi.net, m5.amap.com, amap-aos-info-nogw.amap.com
