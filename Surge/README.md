@@ -92,3 +92,10 @@
 - 来源：Squarelan/Proxy-Configuration `Surge/Turrit.sgmodule`（2026-12-19 版），2026-12-25 审查后备份。2 条 URL Rewrite + MITM `t.me`，无脚本。
 - 作用：`t.me/用户名` 与机器人链接自动跳转第三方 Telegram 客户端 Turrit 打开；邀请、消息、支付、分享等特殊路径放行。与 Swiftgram 跳转模块二选一。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/turrit.sgmodule`
+
+## 菜鸟去广告 cainiao
+
+- 模块：`modules/cainiao.sgmodule`
+- 脚本备用副本：`scripts/cainiao.js`
+- 来源：xingjiu29/Cainiao（杏九），2026-12-26 审查后备份。覆盖菜鸟 App 及微信/支付宝小程序：开屏、信息流、弹窗、营销图标等净化；MITM 含菜鸟、淘宝 guide-acs 与支付宝 mobilegw 域名，脚本位置可见支付宝小程序请求，审查未发现 $httpClient/fetch 第三方外发（脚本为混淆打包）。模块仍引用原作者脚本自动更新。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/cainiao.sgmodule`
