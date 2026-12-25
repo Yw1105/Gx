@@ -85,3 +85,10 @@
 - 脚本审查：29 个脚本无第三方外发（123pan 的 $httpClient 为环境兼容层，请求发往 App 自身）；模块仍引用原作者脚本自动更新，备用副本在 `scripts/startupads/`。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/startupads.sgmodule`
 - 注意：需要开启 MITM 并信任证书。MITM 范围含银行、证券、基金域名，相关 App 联网/登录异常时先停用本模块排查；与贴吧、拼多多、高德等已有模块有重叠。
+
+## Telegram 跳转 Turrit turrit
+
+- 模块：`modules/turrit.sgmodule`
+- 来源：Squarelan/Proxy-Configuration `Surge/Turrit.sgmodule`（2026-12-19 版），2026-12-25 审查后备份。2 条 URL Rewrite + MITM `t.me`，无脚本。
+- 作用：`t.me/用户名` 与机器人链接自动跳转第三方 Telegram 客户端 Turrit 打开；邀请、消息、支付、分享等特殊路径放行。与 Swiftgram 跳转模块二选一。
+- 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/turrit.sgmodule`
