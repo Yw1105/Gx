@@ -81,7 +81,7 @@
 
 - 模块：`modules/startupads.sgmodule`
 - 脚本备用副本：`scripts/startupads/`（共 29 个）
-- 来源：ddgksf2013（墨鱼）StartUpAds.conf（原链接现跳转首页），经 Walvez/surge-startup-ads 完整转换。2026-12-22 先精简为常用 App 版，用户同日改定「还是全部放过来」，2026-12-23 换成完整版：504 条规则、437 个 MITM 域名，另含高德开屏补充规则。
+- 来源：ddgksf2013（墨鱼）StartUpAds.conf（原链接现跳转首页），经 Walvez/surge-startup-ads 完整转换。2026-12-23 换成完整版：504 条规则、437 个 MITM 域名，另含高德开屏补充规则。
 - 脚本审查：29 个脚本无第三方外发（123pan 的 $httpClient 为环境兼容层，请求发往 App 自身）；模块仍引用原作者脚本自动更新，备用副本在 `scripts/startupads/`。
 - 导入：`https://raw.githubusercontent.com/Yw1105/Gx/main/Surge/modules/startupads.sgmodule`
 - 注意：需要开启 MITM 并信任证书。MITM 范围含银行、证券、基金域名，相关 App 联网/登录异常时先停用本模块排查；与贴吧、拼多多、高德等已有模块有重叠。
